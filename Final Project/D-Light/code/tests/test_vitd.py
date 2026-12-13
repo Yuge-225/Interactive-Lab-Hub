@@ -102,3 +102,15 @@ def test_detailed_profile_sunscreen_diet_and_risk_factors():
     assert vegan["risk"]["points"] >= 2 + 3 and vegan["risk"]["level"] == "high"
     assert vitd.clean_profile({"age": "under18", "sunscreen": "yes"})["sunscreen"] is False
     assert vitd.target_iu({"age": "under18"}) == 600
+
+
+def test_week_indicators_for_the_doctor():
+    log = [vitd.add_entry([], DEC, "salmon", 0, 1.0), vitd.add_entry([], DEC, "supplement", 1000, 2.0),
+           vitd.add_entry([], DEC - dt.timedelta(days=1), "egg", 0, 3.0)]
+    days = {DEC.isoformat(): {"samples": 50, "sun_minutes": 20.0, "morning_sun_minutes": 8.0,
+                              "first_sun": "09:30", "max_uvi": 1.2, "uv_dose_j_m2": 40.0}}
+    ind = vitd.report(DEC, days, log, {"set": True})["indicators"]
+    assert ind["days_need_met"] == 1 and ind["logged_days"] == 2 and ind["days_worn"] == 1
+    assert ind["share"]["food_iu"] + ind["share"]["supplement_iu"] == 100
+    assert ind["top_foods"][0]["name"] == "Salmon" and ind["first_light_avg"] == "09:30"
+    assert ind["morning_min_avg"] == 8.0 and ind["days_outside_15"] == 1 and len(ind["daily"]) == 7

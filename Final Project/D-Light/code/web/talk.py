@@ -388,8 +388,8 @@ with a playful hook instead. Cover, in order:
 2. The best time to go outside: {best}.
 3. ONE specific outdoor activity that fits this weather and time of year (for example a walk to get
    coffee, lunch on a sunny bench); put it in "activity" too (a few words).
-4. Today's goal: {goal} minutes of bright light (use exactly this number), with a joke about it.
-5. {vitd_sun}
+4. {vitd_sun}
+Do not say today's goal or how to talk to you: a fixed closing with both is said right after yours.
 "title" is a short fun headline for the screen (for example "Sun Report")."""
 
 SUMMARY_ASK = """The user just docked their badge and you ate the sunlight it collected. Today they got
@@ -451,8 +451,13 @@ def morning_rules(goal, f):
         sun, act, body = "I couldn't reach the weather today.", "a short walk at lunchtime", f"Goal: {goal} min"
     return {"title": "Sun Report", "body": body, "activity": act,
             "speech": f"Rise and shine, it's your favourite houseplant with the sun report. {sun} "
-                      f"How about {act}? Today's goal is {goal} minutes of bright light. "
-                      f"I'll be right here, photosynthesizing my patience."}
+                      f"How about {act}?"}
+
+
+def morning_closing(goal):
+    """Said at the end of every morning brief, AI or not: today's goal and how to talk."""
+    return (f"Today's goal: {goal} minutes of bright light. "
+            "And if you want to chat, double-click my knob, then just talk to me.")
 
 
 def vitd_sun_note(day=None):
@@ -486,11 +491,13 @@ def morning_plan(state, goal, key):
                                      high=round((f or {}).get("high_f") or 0), low=round((f or {}).get("low_f") or 0),
                                      sunrise=(f or {}).get("sunrise", "?"), sunset=(f or {}).get("sunset", "?"),
                                      vitd_sun=vd_ask)
-            return {**_speech_call(ask, state, key), "source": "gemini", "weather": f}
+            msg = _speech_call(ask, state, key)
+            msg["speech"] = msg["speech"].rstrip() + " " + morning_closing(goal)
+            return {**msg, "source": "gemini", "weather": f}
         except (RuntimeError, OSError, ValueError, KeyError) as e:
             print(f"  [talk] morning plan from rules ({e})")
     out = morning_rules(goal, f)
-    out["speech"] = out["speech"] + " " + vd_say
+    out["speech"] = out["speech"] + " " + vd_say + " " + morning_closing(goal)
     return {**out, "source": "rules", "weather": f}
 
 

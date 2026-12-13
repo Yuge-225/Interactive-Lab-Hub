@@ -4,7 +4,7 @@
 
 **Team:** Jiesen Huang, Serena Tsai, Yuge Xu, Youzhu Jin, Zijii Zhang, and Terence Zhang
 
-**Project Description:** D-Light is an interactive sunflower that responds to the sunlight its user collects throughout the day. By combining a wearable light-sensing badge with an expressive robotic sunflower, D-Light transforms everyday light exposure into a tangible and playful experience.
+**Project Description:** D-Light is a health-tech companion for daylight and vitamin D. A wearable badge measures the light and UV a person actually gets during the day. An expressive robotic sunflower turns that data into behaviour you can see. A personal vitamin D model, a joystick health station and a Health dashboard then explain what that light means for this person's body. The model accounts for skin colour, age, diet and supplements, and the project treats skin colour as a health-equity question: the same sun gives different people very different amounts of vitamin D. D-Light estimates and encourages; it does not diagnose.
 
 ---
 
@@ -20,17 +20,26 @@ The sunflower sways its head with larger, more energetic movements when the user
 
 By taking care of the sunflower, users are encouraged to become more mindful of their own daily routines.
 
+The same light data also feeds a personal health model. A second Raspberry Pi next to the flower works as a small **vitamin D health station**: with a joystick, the user sets up a health profile, confirms today's sun, logs a supplement and vitamin D foods, and sees how close they are to their daily need. The web dashboard's **Health** tab shows the full picture, from a skin-colour comparison and a breakdown of risk factors to the vitamin D season in New York and a printable summary to take to a doctor. The flower makes the habit feel personal; the health station and the dashboard make it measurable.
+
 ### 1.2 Motivation
 
 During winter, shorter daylight hours and indoor lifestyles can reduce people's opportunities for natural light exposure.
 
 Light exposure plays an important role in regulating circadian rhythms, sleep, and overall well-being. However, people often have limited awareness of how much natural light they encounter throughout the day.
 
-Most tracking tools present health-related data through charts, numbers, and notifications. D-Light explores a different approach by making environmental data visible through the behavior of a physical companion.
+Sunlight matters for two health reasons:
+
+- **Vitamin D.** The skin makes vitamin D when UVB light reaches it. Vitamin D keeps bones and muscles healthy, and many people do not get enough, especially in winter. In New York the noon sun stays below about 45° from roughly October to February. At that angle the atmosphere filters out most UVB, so the skin makes almost no vitamin D even on a clear day ("vitamin D winter"). Food and supplements have to fill the gap.
+- **The body clock.** Bright daylight, especially in the morning, sets the circadian rhythm, which affects sleep, alertness and mood. Indoors, light is usually a few hundred lux; outdoors, even on a cloudy day, it is thousands.
+
+**Same sun, different skin.** Melanin protects the skin from UV, but it also slows how fast the skin makes vitamin D. In our model, a person with very dark skin needs about five times as long in the same sun as a person with very fair skin to make the same amount. Vitamin D deficiency is more common among people with darker skin, yet most sun advice ("15 minutes a day is enough") assumes fair skin. We wanted a device whose advice changes with the person instead of giving everyone the same rule.
+
+Most tracking tools present health-related data through charts, numbers, and notifications. D-Light explores a different approach by making environmental data visible through the behavior of a physical companion, and then backing that feeling with a transparent, personal health estimate for anyone who wants the numbers.
 
 **Design Question:**
 
-How might we turn daily sunlight exposure into a playful, emotionally engaging interaction that encourages people to reflect on their well-being?
+How might we turn daily sunlight exposure into a playful, emotionally engaging interaction that encourages people to reflect on their well-being, and help each person understand what that light means for their own body, whatever their skin colour, age or diet?
 
 ### 1.3 Target Users
 
@@ -40,12 +49,15 @@ Our primary target users include:
 - Office workers with limited opportunities for outdoor activities.
 - People experiencing shorter daylight hours during winter.
 - Individuals interested in playful approaches to everyday wellness awareness.
+- People with darker skin, who need more sun for the same vitamin D and are poorly served by one-size-fits-all sun advice.
+- Groups with a higher risk of low vitamin D: adults over 70, people on vegan diets, and people with conditions that reduce absorption.
+- Anyone who wants concrete data (a week of light, food and supplements) to bring to a conversation with their doctor.
 
 ### 1.4 User Experience
 
 ### Morning — Greeting and Preparation
 
-When the user approaches D-Light in the morning, the sunflower detects their presence and turns toward them. Through its built-in microphone and speaker, D-Light greets the user and can provide a brief weather-based suggestion about opportunities to spend time outdoors.
+When the user approaches D-Light in the morning, the sunflower detects their presence and turns toward them. Through its built-in microphone and speaker, D-Light greets the user and reads a short morning brief: the weather, the best time to be outside for light and vitamin D, and today's goal in minutes of bright light. The brief ends by reminding the user that they can double-click the knob to talk to the flower.
 
 Before leaving, the user puts on the wearable sunlight badge to begin collecting their daily light exposure.
 
@@ -66,6 +78,17 @@ Moderate sunlight: The sunflower moves with smaller, gentle motions.
 Low sunlight: The sunflower barely moves or remains still.
 
 This interaction allows users to understand their daily sunlight exposure through the sunflower's physical behavior rather than relying solely on numerical measurements.
+
+Next to the flower, the user can then do a one-minute **vitamin D check-in** on the health station (the second Raspberry Pi, with a joystick and a small screen):
+
+1. **Sun.** The station fetches today's sun from the badge and shows how much vitamin D it gave this user's skin. While the badge is streaming, a live light strip updates every second.
+2. **Supplement.** Did you take your vitamin D pill today?
+3. **Food.** A carousel of drawn food pictures (salmon, trout, UV mushrooms, fortified milk and more); the joystick adds a serving.
+4. **Result.** An animated ring shows today's total against the daily need, split into sun, food and supplement.
+
+The first time, the station asks eight profile questions (skin colour, how much skin the sun reaches, age, sunscreen, diet, BMI, conditions that affect absorption, usual supplement). A double-click on the home screen reopens the profile at any time.
+
+The web dashboard's **Health** tab follows the same order in six steps: (1) your profile, (2) same sun, different skin, (3) today and this week, (4) your risk, (5) the season, and (6) for your doctor.
 
 ### Conversational Interaction — Talking to D-Light
 
@@ -96,7 +119,9 @@ Interaction Goal
 
 By combining passive sunlight sensing, expressive physical movements, and contextual voice conversations, D-Light aims to make sunlight awareness more approachable, engaging, and emotionally meaningful.
 
-D-Light is intended to support everyday awareness and reflection. It does not diagnose medical conditions or directly measure vitamin D levels.
+D-Light is intended to support everyday awareness and reflection. It does not diagnose medical conditions or directly measure vitamin D levels. Only a blood test of 25-hydroxyvitamin D, 25(OH)D, measures vitamin D status. That is why the Health tab ends with a printable summary for a doctor: the week of light, food and supplements, the user's risk factors, the NIH reference ranges for the blood test, and questions to ask.
+
+**Health data and ethics.** The profile, food log and light data are stored only on the team's own Raspberry Pis; there are no accounts and no cloud database. When the user talks to the flower, only the spoken question and a short summary of the day go to the language model that writes the reply. Conversations are not stored after a session ends. Every estimate shows the inputs it used and links back to public sources (the NIH Office of Dietary Supplements), and the risk breakdown explains each point instead of giving an unexplained score. Skin colour is asked in plain words ("Very fair" to "Very dark"), because it changes the advice, not to label the user.
 
 ### 1.5 Project Planning
 
@@ -105,6 +130,7 @@ Our project consists of three interconnected systems:
 1. **Light Badge:** Wearable sensing, data logging, and synchronization.
 2. **Sunflower & Raspberry Pi:** Physical construction, servo movement, proximity sensing, and hardware control.
 3. **System Interaction:** Light-data interpretation, communication, mood input, and user-facing feedback.
+4. **Health Model and Health Station:** the personal vitamin D model, the joystick check-in on the second Pi, and the Health dashboard.
 
 | Period | Goal |
 |---|---|
@@ -113,6 +139,7 @@ Our project consists of three interconnected systems:
 | Nov 24–30 | Integrate subsystems and prepare the core interaction loop |
 | Week of Dec 1 | Functional check-off |
 | Dec 1–7 | User testing, iteration, and final demonstration |
+| Dec 9–12 | Vitamin D health model, health station check-in, and Health dashboard |
 | Dec 14 | Final documentation and deliverables |
 
 Potential risks include sensor availability, data transfer failures and unreliable proximity tracking. The fallback approach prioritizes demonstrating the core sunlight-data-to-sunflower-response interaction using simulated data where necessary.
@@ -130,6 +157,8 @@ We also wanted to explore an alternative to conventional health-tracking product
 Our initial design direction centered on two questions:
 - How might we help people become more aware of health-related factors they often overlook in their daily lives?
 - How might we transform passive health monitoring into a more engaging physical interaction?
+
+We also agreed early that whatever we built should give advice that fits the individual. Health devices often assume an "average" user, and we wanted to avoid building one more tool that works best for the people who need it least.
 
 ### 2.2 Concept Exploration
 
@@ -207,6 +236,8 @@ What made D-Light especially appealing was the natural connection between sunlig
 
 We also saw greater opportunities for technical exploration and interaction design in D-Light. The combination of a wearable sensing badge, Raspberry Pi, servo-controlled movements, and AI-powered voice conversations allows us to explore multiple forms of human-device interaction within one cohesive system. Compared with the other concepts, D-Light offers a richer experience that extends beyond monitoring a single behavior, transforming environmental data into the personality and behavior of a physical companion.
 
+Sunlight also had the clearest path to real health meaning. Light exposure links directly to two well-studied outcomes, vitamin D and the body clock, and both can be estimated from what a small light and UV sensor measures. It also raised a health-equity question the other concepts did not: the same daylight affects people differently depending on skin colour, age and diet. That gave us a reason to make the device personal rather than generic.
+
 ### 2.4 Original Sketches
 
 ![D-Light Concept Sketch](images/dlight-concept-sketch.png)
@@ -228,6 +259,8 @@ The intended interaction flow is:
 3. When the user returns home, the data is transferred to the D-Light system.
 4. The sunflower responds through physical movement and facial expression.
 5. The user can also interact with the sunflower through voice-based conversation.
+6. The user checks in at the vitamin D health station: today's sun, a supplement, and foods.
+7. The Health dashboard combines it all into a daily and weekly picture, a risk breakdown and a summary for a doctor.
 
 This interaction flow guided the development of both the hardware and the user experience.
 #### Storyboard 1 — Morning & Preparation
@@ -282,7 +315,7 @@ Alongside the sunflower's physical development, we also began developing the wea
 
 #### Hardware Design and Setup
 
-We selected the Adafruit ESP32-S3 Reverse TFT Feather as the main microcontroller, paired with an LTR390 sensor for light and UV measurements and a 350 mAh rechargeable LiPo battery.
+We selected the Adafruit ESP32-S3 Reverse TFT Feather as the main microcontroller, paired with an LTR390 sensor for light and UV measurements and a 350 mAh rechargeable LiPo battery. Measuring both was a health decision: visible light (lux) tells us about the body clock, and UV tells us about vitamin D, so one sensor covers both health signals.
 
 During early development, we revised our original wireless communication concept and adopted magnetic USB-C docking as the intended method for transferring data to the Raspberry Pi and recharging the badge.
 
@@ -337,7 +370,7 @@ The badge case and the cradle that holds the magnetic cable on the flower pot co
 
 The intended core interaction of D-Light is:
 
-**Light exposure → Badge records data → Data transfer → Raspberry Pi interprets exposure → Sunflower responds**
+**Light exposure → Badge records data → Data transfer → Raspberry Pi interprets exposure → Sunflower responds → Personal vitamin D estimate on the health station and the Health dashboard**
 
 ### 4.1 Functional Interaction Goals
 
@@ -352,7 +385,11 @@ The complete system should demonstrate the following interactions:
 | UV exposure indicates a need for caution | Device displays a sun-protection reminder |
 | User turns and confirms the mood knob | Mood is recorded and the device presents a response |
 | User approaches the sunflower | Proximity sensing triggers a greeting or movement |
-| User picks skin tone and exposed skin with the joystick on the second Pi | The Pi's screen shows a vitamin D estimate |
+| User answers the eight profile questions with the joystick on the second Pi (double-click to redo them) | The daily vitamin D need and the user's sun estimate are personalised to skin colour, age, sunscreen, diet and health |
+| User does the check-in: sun, supplement, foods | An animated ring shows today's vitamin D against the need, split into sun, food and supplement |
+| Badge sees light while streaming | The health station's light strip and the web dashboard update live |
+| User opens the Health tab on the web page | Six steps: profile, same sun different skin, today and this week, risk breakdown, the season, and for your doctor |
+| User opens "For your doctor" | Seven-day indicators for vitamin D intake and daylight, NIH blood test ranges, questions to ask, and a printable summary |
 
 ### 4.2 Functional Prototype Demonstration
 
@@ -381,6 +418,8 @@ All code, firmware, CAD, and deployment scripts used in the final design are arc
 **Badge (ESP32-S3 + LTR390)** → logs lux + UV once per minute → **magnetic USB-C dock** → `badge_dock.py` bridge on the Pi → `POST /api/sync` → **sunflower app** (scoring → servos, OLED face, voice, leaves) + **web page** (port 8000)
 
 A second Raspberry Pi ("jarvis") with a joystick and a Mini PiTFT sits next to the flower and runs the vitamin D check-in. It first ran an optional rhythm game, which the check-in replaced.
+
+**Health data path:** badge samples → `vitd.py` (personal vitamin D model) → `/api/health` on the sunflower Pi → the health station on jarvis (check-in, food log, live light) and the web page's Health tab. Both screens read and write the same profile and food log, so a food logged on the joystick appears on the dashboard and the other way round.
 
 ![Exploded view of the sunflower: faceplate, OLED, stem bracket, head servo, leaves and leaf servos, annular cover, base servo, internal mounting plate, pot housing, three VCNL4040 sensors, Raspberry Pi and base](images/exploded-view.png)
 
@@ -435,6 +474,19 @@ Parts generated from code:
 
 The head lifts at a score of 0.7 or above, stays neutral at 0.35 or above, and droops below that. A UV dose of 2 SED or more triggers a sunscreen reminder. The device estimates and suggests only; it does not diagnose.
 
+**The personal vitamin D model** (`code/web/vitd.py`) replaces the single 600 IU rule with an estimate for each user:
+
+- **Daily need:** the NIH Recommended Dietary Allowance, 600 IU from age 1 to 70 and 800 IU over 70.
+- **Vitamin D from the sun:** IU = (UV dose ÷ MED for the user's skin) × share of skin exposed × 10,000 IU × age factor × sunscreen factor.
+  - MED, the UV dose that just reddens the skin, ranges from 200 J/m² for very fair skin to 1,000 J/m² for very dark skin (Fitzpatrick types I to VI).
+  - Share of skin exposed: face and hands 10%, plus forearms 20%, T-shirt and shorts 35%.
+  - Age factor: 0.5 over 70, because older skin makes about half as much.
+  - Daily sunscreen: × 0.5, as people actually apply it.
+- **Season:** when the noon sun is below 45°, the model counts no vitamin D from the sun and says so.
+- **Food and supplements:** NIH amounts per serving for nine common foods (salmon, trout, UV mushrooms, fortified milk and more), filtered by the user's diet, plus the user's supplement dose.
+- **Risk of falling short:** points for each factor, each shown with why it matters and what to do: winter, darker skin, over 70, BMI 30 or more, an absorption condition, a vegan diet, a week below the need, little time outside. Taking a supplement on most days removes points. 0–2 points is low, 3–4 moderate, 5 or more high. This is a guide for habits, not a diagnosis.
+- **Seven-day indicators for a doctor:** days the need was met, where the vitamin D came from, bright-light minutes per day, light before noon, days with 15 or more minutes outside, and the average time of the first bright light.
+
 ### 5.5 How to Run
 
 See [`code/README.md`](code/README.md) for how to run, deploy, and update the system. Quick start without hardware: `python3 -m sunflower.app --sim`. Tests: `python3 -m pytest -q tests`.
@@ -450,7 +502,7 @@ Everything needed to rebuild D-Light, by part:
 | Badge enclosure and dock cradle | Parametric case, flower lid and cable cradle (STL files included) | [`code/badge/enclosure/`](code/badge/enclosure/README.md) |
 | Sunflower program | Raspberry Pi 5: servos for the head, OLED face, three proximity sensors, knob, voice, sync server | [`code/sunflower/`](code/sunflower/), team repository [Yuge-225/D-Light](https://github.com/Yuge-225/D-Light) |
 | Second Pi ("jarvis") | Joystick and Mini PiTFT next to the flower. It first ran the rhythm game, then the vitamin D check-in replaced it | [`code/jarvis/`](code/jarvis/README.md) |
-| Web flower | Browser page fed by the same data: today's sunlight, growth, streak, "Talk to the flower" | [`code/web/`](code/web/README.md) |
+| Web flower | Browser page fed by the same data: today's sunlight, growth, streak, "Talk to the flower", and the Health tab (profile, skin comparison, food log, risk breakdown, season, summary for a doctor) | [`code/web/`](code/web/README.md), vitamin D model in [`vitd.py`](code/web/vitd.py) |
 | Flower face | Printable faceplate for the OLED | [`fabrication/flower_face/`](fabrication/flower_face/) |
 | Final video | Edit list, ffmpeg build script, text renderer and subtitle scripts | [`video/`](video/) |
 
@@ -481,6 +533,11 @@ Everything needed to rebuild D-Light, by part:
 | Visitors could not see the flower react without waiting for a real day of sunlight | Added a demo mode: a badge button long press acts out a sunny or a dark day ([`DEMO.md`](code/badge/dock/demo/DEMO.md)) |
 | Classmates testing on Dec 7 saw that the product is about sunshine, but it did not explain what sunshine does for the body | Dec 9: linked sunlight to vitamin D. A personal vitamin D model, a Health tab on the web page, and vitamin D in the flower's morning brief and evening summary (team repository, commit `69d0860`) |
 | Classmates found the rhythm game on the second Pi abrupt and unrelated to the rest of the product | Dec 9: replaced it with a vitamin D check-in on the same joystick and Mini PiTFT, which fits the sunlight theme (team repository, commit `dad51b0`) |
+| A single 600 IU target treated everyone the same, although skin colour, age and diet change how much vitamin D a person makes or eats | Personal model: the need and the sun estimate depend on an eight-question profile, and the dashboard shows how the same sun gives each skin colour a different amount |
+| The first profile asked about "skin in the sun", which was hard to understand when we tried it ourselves | Asked plainly instead: "Your skin colour?", from "Very fair" to "Very dark" |
+| The first Health tab put everything on one page and felt crowded | Rebuilt it as six numbered steps with the profile first; later steps unlock once the profile is saved, and each step says in one line why it matters |
+| A single risk level did not tell users what to change | The risk breakdown lists every factor with its points, why it matters and what to do, grouped into habits, body, and season |
+| Users had nothing concrete to show a doctor | Added "For your doctor": seven-day vitamin D and daylight indicators, NIH blood test ranges, questions based on the profile, and a printable summary |
 
 ---
 
@@ -531,6 +588,12 @@ After making these changes on December 9, we asked classmates to try the system 
 
 *Photos of the final prototype: the whole setup, the sunflower, the docked badge, the badge under a phone light, the web page, and a conversation with the flower.*
 
+The final design has three health touchpoints that share one set of data:
+
+- **The sunflower** for feeling: its movement, face and voice reflect the day's light, and its morning brief sets a goal.
+- **The health station** for a daily habit: a one-minute vitamin D check-in on the joystick, with a live light strip from the badge.
+- **The Health dashboard** for understanding: a personal profile, the skin-colour comparison, today's and this week's vitamin D, a risk breakdown, the vitamin D season, and a summary to take to a doctor.
+
 ### Final Video
 
 [![D-Light final video: the flower reacting as the docked badge sends in the day's sunlight](assets/video/d-light-final-poster.jpg)](assets/video/d-light-final.mp4)
@@ -571,6 +634,10 @@ The video was cut with ffmpeg. The edit list, build script, text renderer and su
 
 **Users see what we can't.** We made a product about sunshine, but testers didn't know why sunshine matters for the body, and they found the rhythm game random. We were too close to the idea to notice. Their feedback led us to vitamin D and a vitamin D check-in.
 
+**Health tech has to be personal to be fair.** Once we modelled vitamin D, it was clear that one goal for everyone is wrong. The same 30 minutes of sun can cover one person's day and barely start another's. Asking about skin colour, age and diet made the advice more accurate. It also made us think about who a "default" user leaves out.
+
+**Explain every number.** A score on its own tells people nothing to do. Giving each risk point a reason and a next step, and saying clearly what the device cannot do (measure vitamin D in the blood), made the dashboard more useful and more honest.
+
 ### What we wish we'd known
 
 Keep one shared repository from the start. Our code ended up in several repos, and near the end it was hard to tell which copy was the latest.
@@ -597,6 +664,7 @@ Our team used Claude (an AI assistant) during development in these places:
 - **Writing code.** Claude helped write the badge firmware, the dock bridge, the Raspberry Pi program for the sunflower, the web page and the vitamin D check-in.
 - **Debugging.** Claude helped us find and fix problems in both the hardware setup and the software.
 - **CAD and fabrication files.** Claude helped write the scripts that generate the 3D-printed parts and the laser-cut designs.
+- **Health content.** Claude helped look up and summarize public sources for the vitamin D model (NIH Office of Dietary Supplements amounts and reference ranges); we checked the numbers used against those sources.
 - **Documentation.** Claude helped organize and format this README.
 
 Initial concept sketches and idea exploration were done without AI.

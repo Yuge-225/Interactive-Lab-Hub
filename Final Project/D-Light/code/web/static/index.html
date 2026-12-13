@@ -299,6 +299,107 @@ body.dark .hint{color:#6f6c93}
 .chipsel button{padding:6px 12px;border-radius:999px;font-size:13px}
 .chipsel button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .disclaim{font-size:13px;color:var(--ink-3);margin-top:18px}
+.hsteps{position:sticky;top:64px;z-index:5;display:flex;gap:6px;flex-wrap:wrap;background:var(--cream);padding:8px 0 10px;margin:0 0 8px}
+.hsteps a{display:flex;align-items:center;gap:7px;padding:6px 12px 6px 6px;border-radius:999px;border:1px solid var(--line-2);background:var(--paper);font-size:13px;font-weight:600;color:var(--ink-2);text-decoration:none}
+.hsteps a i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-style:normal;font-size:12px}
+.hsteps a.done i{background:#3f8f4a;color:#fff}.hsteps a.off{opacity:.45;pointer-events:none}
+.hstep{margin-top:34px;scroll-margin-top:120px}.hstep.locked>*:not(.hhead){opacity:.35;pointer-events:none;filter:grayscale(.6)}
+.hhead{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+.hhead .hn{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:600 16px var(--serif)}
+.hhead h3{margin:2px 0 2px;font:600 24px var(--serif)}.hhead p{margin:0;color:var(--ink-2);font-size:15px;max-width:760px}
+.hstep.locked .hhead .hn{background:var(--line-2)}.lockmsg{font-size:13px;font-weight:700;color:var(--amber);margin-top:4px}
+.hcols{display:grid;grid-template-columns:1fr 1fr;gap:14px}.hcols3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.hcols3>div{border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.5;color:var(--ink-2)}.hcols3 b{color:var(--ink)}.hcols3 b:first-child{display:block;font-size:14px;margin-bottom:4px}
+.pq{display:grid;grid-template-columns:230px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--line)}.pq:first-of-type{border-top:0}
+.pq .qh b{display:block;font-size:15px}.pq .qh span{font-size:13px;color:var(--ink-3)}
+.skins.big{gap:10px}.skins.big button{width:auto;height:auto;border-radius:14px;padding:6px 10px 6px 6px;gap:8px;color:var(--ink);text-shadow:none;background:var(--paper)!important;border:2px solid var(--line-2);font-size:13px}
+.skins.big button i{width:26px;height:26px;border-radius:50%;border:1px solid #0002}.skins.big button.on{border-color:var(--ink);transform:none}
+.profsum{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}.profsum span{background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:13px;color:var(--ink-2)}.profsum b{color:var(--ink)}
+.needbox{display:flex;gap:16px;align-items:center;background:#eef7ef;border:1px solid #cfe6d3;border-radius:16px;padding:12px 16px;margin-bottom:14px}
+.needbox .num{font:600 34px var(--serif)}
+.riskhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:center;margin-bottom:6px}
+.factor{grid-template-columns:34px 1fr}.factor .why{display:block;margin-top:3px;color:var(--ink-3);font-size:13px}.factor .act{display:block;margin-top:5px;font-size:13.5px;color:var(--ink)}.factor .act::before{content:"What to do: ";font-weight:700}
+.fine{display:flex;flex-wrap:wrap;gap:6px}.fine span{background:#eef7ef;color:#2e7a3a;border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:600}
+/* Health page motion: each step plays once, when it first scrolls into view */
+.hstep{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.hstep.in{opacity:1;transform:none}
+.skinrow .bar>div{transition:width 1.2s var(--ease);transition-delay:calc(var(--i,0)*90ms)}
+.hstep:not(.in) .skinrow .bar>div,.hstep:not(.in) .srcbar .bar i{width:0!important}
+.hstep:not(.in) .vd-week .col i,.hstep:not(.in) .minibars .c i{height:0!important}
+.minibars>div:nth-child(n) .c i{transition-delay:calc(var(--i,0)*70ms)}
+.factor,.ind>div,.hcols3>div,.equity{transition:opacity .55s var(--ease),transform .55s var(--ease);transition-delay:var(--d,0ms)}
+.hstep:not(.in) .factor{opacity:0;transform:translateX(-16px)}
+.hstep:not(.in) .ind>div,.hstep:not(.in) .hcols3>div,.hstep:not(.in) .equity{opacity:0;transform:translateY(12px)}
+.sunline{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.8s var(--ease) .2s}
+.hstep:not(.in) .sunline{stroke-dashoffset:1}
+.sunpt{transition:opacity .4s;transition-delay:calc(.3s + var(--i,0)*120ms)}.hstep:not(.in) .sunpt{opacity:0}
+.todayline{animation:todaypulse 2.2s ease-in-out infinite}@keyframes todaypulse{50%{opacity:.35}}
+.mk{transition:transform 1.4s var(--ease) .3s}.hstep:not(.in) .mk{transform:translateX(var(--dx))}
+.winter .sunarc circle{animation:sunbob 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes sunbob{50%{transform:translateY(-4px) scale(1.08)}}
+#hRing circle{transition:stroke-dasharray 1.1s var(--ease),stroke-dashoffset 1.1s var(--ease)}
+.ringpop{animation:ringpop .6s var(--ease)}@keyframes ringpop{40%{transform:scale(1.06)}}
+.hstep .card{transition:transform .25s var(--ease),box-shadow .25s}.hstep .card:hover{transform:translateY(-2px);box-shadow:0 10px 30px #1c1a3312}
+.foods button{transition:transform .15s,background .2s}.foods button:active{transform:scale(.95)}
+.foods button.hit{animation:foodhit .7s var(--ease)}@keyframes foodhit{30%{background:#fde8c8;transform:scale(1.04)}}
+.hsteps a{transition:background .25s,border-color .25s,color .25s}.hsteps a.cur{border-color:var(--ink);color:var(--ink);background:#fff}
+@media (prefers-reduced-motion:reduce){.hstep,.hstep *{transition:none!important;animation:none!important}.hstep{opacity:1;transform:none}}
+.foodhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.fcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.fcard{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:start;text-align:left;padding:12px;border-radius:18px;background:var(--paper);border:1px solid var(--line-2);position:relative;transition:transform .2s var(--ease),box-shadow .2s,border-color .2s}
+.fcard:hover{transform:translateY(-3px);box-shadow:0 10px 26px #1c1a3314;border-color:var(--ink-3)}
+.fcard:hover .pic svg{transform:scale(1.1) rotate(-4deg)}
+.fcard:active{transform:scale(.97)}
+.fcard .pic{width:76px;height:76px;border-radius:16px;display:grid;place-items:center;position:relative}
+.fcard .pic svg{width:56px;height:56px;transition:transform .35s var(--ease)}
+.fcard .cnt{position:absolute;top:-6px;right:-6px;background:var(--ink);color:#fff;border-radius:999px;font-size:12px;font-weight:700;padding:2px 7px}
+.fcard .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.fcard .top b{font-size:16px;color:var(--ink)}.fcard .iu{font:600 18px var(--serif);color:var(--ink)}
+.fcard .srv{font-size:12.5px;color:var(--ink-3);margin-top:1px}
+.fcard .pbar{height:6px;border-radius:3px;background:#f1eadb;margin-top:8px;overflow:hidden}.fcard .pbar i{display:block;height:100%;border-radius:3px;background:#e2604f}
+.fcard.supp .pbar i{background:#3f8f4a}
+.fcard .pct{font-size:12px;color:var(--ink-2);margin-top:4px}.fcard .pct b{color:#2e7a3a}
+.fcard .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}.fcard .tags span{font-size:11px;font-weight:700;letter-spacing:.3px;padding:2px 7px;border-radius:999px;background:#f3eee3;color:var(--ink-2)}
+.fcard .tags span.v{background:#e3f3e5;color:#2e7a3a}
+.fcard .note{font-size:12.5px;color:var(--ink-3);margin-top:6px;line-height:1.35}
+.fcard .add{position:absolute;right:12px;bottom:10px;font-size:12px;font-weight:700;color:var(--ink-3);opacity:0;transition:opacity .2s}.fcard:hover .add{opacity:1}
+.fcard.hit{animation:foodhit .7s var(--ease)}.fcard.taken{border-color:#cfe6d3;background:#f5fbf5}
+.tlog{list-style:none;margin:0;padding:0;max-height:300px;overflow:auto}
+.tlog li{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);animation:tlogin .5s var(--ease) both}
+.tlog .tp{width:44px;height:44px;border-radius:12px;display:grid;place-items:center}.tlog .tp svg{width:32px;height:32px}
+.tlog b{font-size:14px;color:var(--ink)}.tlog .m{display:block;font-size:12px;color:var(--ink-3)}
+.tlog .r{text-align:right}.tlog .r b{display:block}.tlog .cum{display:block;width:90px;height:5px;border-radius:3px;background:#f1eadb;margin-top:4px;overflow:hidden}.tlog .cum i{display:block;height:100%;background:#2e8a46}
+.tlog .empty{display:flex;gap:12px;align-items:center;color:var(--ink-3);font-size:14px;border:0;animation:none}
+@keyframes tlogin{from{opacity:0;transform:translateX(-10px)}}
+.ind{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.ind>div{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--paper)}
+.ind b{display:block;font:600 26px var(--serif);color:var(--ink)}.ind b small{font:500 14px var(--sans);color:var(--ink-3);margin-left:3px}
+.ind .k{font-size:13px;font-weight:600;color:var(--ink-2)}.ind .w{display:block;font-size:12px;color:var(--ink-3);margin-top:3px;line-height:1.35}
+.srcbar{margin-top:14px}.srcbar .bar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:#f3ecde}
+.srcbar .bar i{display:block;height:100%;transition:width 1.1s var(--ease)}.srcbar .lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2);margin-top:6px}
+.indlist{margin-top:12px;font-size:13.5px;color:var(--ink-2)}.indlist div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line)}.indlist b{color:var(--ink);text-align:right}
+.minibars{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:96px;margin-top:14px}
+.minibars .c{display:flex;flex-direction:column;justify-content:flex-end;height:74px;border-radius:8px;background:#f6f1e6;overflow:hidden}
+.minibars .c i{display:block;transition:height 1s var(--ease)}.minibars .l{font-size:11px;color:var(--ink-3);text-align:center;margin-top:4px}
+.dockeys{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.dockeys div{border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13px;color:var(--ink-2)}.dockeys b{display:block;font:600 24px var(--serif);color:var(--ink)}
+.levels{width:100%;border-collapse:collapse;font-size:14px}.levels td,.levels th{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}.levels th{font-size:12px;color:var(--ink-3)}
+.qlist{margin:0;padding-left:18px;font-size:14px;color:var(--ink-2);line-height:1.6}
+@media (max-width:900px){.hcols,.hcols3,.riskhead,.pq{grid-template-columns:1fr}}
+
+.fgroup{margin-top:12px}.fgroup h4{margin:0 0 6px;font-size:12px;letter-spacing:.7px;text-transform:uppercase;color:var(--ink-3)}
+.factor{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.factor .pt{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-weight:700;font-size:13px}
+.factor b{display:block;font-weight:600;font-size:14px;color:var(--ink)}
+.factor span{font-size:13.5px;color:var(--ink-2)}
+.skinrows{display:grid;gap:9px;margin-top:6px}
+.skinrow{display:grid;grid-template-columns:170px 1fr 210px;gap:12px;align-items:center;font-size:14px}
+.skinrow .sw{display:flex;gap:9px;align-items:center}.skinrow .sw i{width:22px;height:22px;border-radius:50%;border:1px solid #0002;flex:none}
+.skinrow .bar{height:16px;border-radius:8px;background:#f3ecde;overflow:hidden}.skinrow .bar>div{height:100%;border-radius:8px;background:#f5a90f}
+.skinrow.you{font-weight:700}.skinrow.you .bar>div{background:#e08a12}
+.skinrow .min{text-align:right;color:var(--ink-2);white-space:nowrap}.skinrow.you .min{color:var(--ink)}
+.equity{margin-top:14px;padding:12px 14px;border-radius:14px;background:#fbf3e4;font-size:14px;color:var(--ink-2);line-height:1.5}
+.docbox p{margin:0 0 10px;font-size:14px;color:var(--ink-2);line-height:1.5}
+@media (max-width:640px){.skinrow{grid-template-columns:110px 1fr;}.skinrow .min{grid-column:2;text-align:left}}
 @media (max-width:1000px){.hgrid,.vd-today{grid-template-columns:1fr}}
 @media (max-width:640px){.winter{flex-direction:column;align-items:flex-start}.foods{grid-template-columns:1fr 1fr}}
 @media (max-width:1000px){.hero,.calwrap,.demo-main{grid-template-columns:1fr}.dev{grid-template-columns:1fr 1fr}.metrics{grid-template-columns:1fr 1fr}.timeline{grid-template-columns:repeat(3,1fr);row-gap:22px}.timeline .track{display:none}.status{display:none}.brand small{display:none}header{padding:10px 16px;gap:10px}}
@@ -312,6 +413,16 @@ body.dark .hint{color:#6f6c93}
   <symbol id="i-sunrise" viewBox="0 0 24 24"><path d="M17 18a5 5 0 0 0-10 0M12 2v7M4.2 10.2l1.4 1.4M1 18h2M21 18h2M18.4 11.6l1.4-1.4M23 22H1M8 6l4-4 4 4"/></symbol>
   <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/></symbol>
+  <symbol id="f-salmon" viewBox="0 0 64 64"><path d="M8 29 L22 17 L56 23 L51 47 L15 44Z" fill="#f78c5c" stroke="#de6840" stroke-width="2.4" stroke-linejoin="round"/><path d="M18 22l7 21M30 20l7 25M42 22l6 23" stroke="#fdf1e6" stroke-width="3" stroke-linecap="round" opacity=".85"/></symbol>
+  <symbol id="f-trout" viewBox="0 0 64 64"><ellipse cx="26.6" cy="32" rx="21.6" ry="14.0" fill="#96b08c"/><path d="M5.0 32 a21.6 14.0 0 0 0 43.2 0z" fill="#c4d0d6"/><path d="M43.88 32 L59.0 19.4 L59.0 44.6z" fill="#96b08c"/><path d="M12.560000000000002 32 H42.8" stroke="#ee8096" stroke-width="4.7" stroke-linecap="round"/><circle cx="12.560000000000002" cy="28.64" r="3.1" fill="#2a1e14"/></symbol>
+  <symbol id="f-sardines" viewBox="0 0 64 64"><ellipse cx="25.6" cy="22" rx="17.6" ry="8.0" fill="#7a8a96"/><path d="M8.0 22 a17.6 8.0 0 0 0 35.2 0z" fill="#c4d0d6"/><path d="M39.68 22 L52.0 14.8 L52.0 29.2z" fill="#7a8a96"/><circle cx="14.16" cy="20.08" r="1.8" fill="#2a1e14"/><ellipse cx="30.6" cy="42" rx="17.6" ry="8.0" fill="#7a8a96"/><path d="M13.0 42 a17.6 8.0 0 0 0 35.2 0z" fill="#c4d0d6"/><path d="M44.68 42 L57.0 34.8 L57.0 49.2z" fill="#7a8a96"/><circle cx="19.16" cy="40.08" r="1.8" fill="#2a1e14"/></symbol>
+  <symbol id="f-mushrooms" viewBox="0 0 64 64"><rect x="25" y="30" width="14" height="24" rx="5" fill="#f0e0be"/><path d="M8 34a24 22 0 0 1 48 0z" fill="#a0643c"/><circle cx="21" cy="25" r="3" fill="#f0e0be"/><circle cx="34" cy="18" r="2.6" fill="#f0e0be"/><circle cx="45" cy="26" r="2.6" fill="#f0e0be"/><path d="M52 12l4-5M57 20l6-2M47 7l1-6" stroke="#f5b82e" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="f-milk" viewBox="0 0 64 64"><path d="M20 22 L32 10 L44 22Z" fill="#fff" stroke="#d9d2c4" stroke-width="1.4"/><rect x="28" y="5" width="8" height="6" fill="#fff" stroke="#d9d2c4" stroke-width="1.2"/><rect x="20" y="22" width="24" height="36" fill="#fff" stroke="#d9d2c4" stroke-width="1.4"/><rect x="20" y="33" width="24" height="14" fill="#508cdc"/><circle cx="32" cy="40" r="3.5" fill="#fff"/></symbol>
+  <symbol id="f-plant_milk" viewBox="0 0 64 64"><path d="M20 22 L32 10 L44 22Z" fill="#fff" stroke="#d9d2c4" stroke-width="1.4"/><rect x="28" y="5" width="8" height="6" fill="#fff" stroke="#d9d2c4" stroke-width="1.2"/><rect x="20" y="22" width="24" height="36" fill="#fff" stroke="#d9d2c4" stroke-width="1.4"/><rect x="20" y="33" width="24" height="14" fill="#64b45a"/><path d="M27 43c0-6 5-9 10-9c0 6-4 9-10 9z" fill="#fff"/></symbol>
+  <symbol id="f-cereal" viewBox="0 0 64 64"><g fill="#fac83c"><ellipse cx="20" cy="28" rx="6" ry="4"/><ellipse cx="31" cy="24" rx="6" ry="4"/><ellipse cx="43" cy="28" rx="6" ry="4"/><ellipse cx="26" cy="31" rx="6" ry="4"/><ellipse cx="37" cy="31" rx="6" ry="4"/></g><path d="M6 32h52a26 22 0 0 1-52 0z" fill="#508cdc"/><path d="M6 32h52" stroke="#fff" stroke-width="3"/></symbol>
+  <symbol id="f-egg" viewBox="0 0 64 64"><path d="M10 34c-2-10 8-18 18-17c6-6 18-4 22 4c8 2 10 12 4 18c-2 8-14 12-22 8c-10 4-22-2-22-13z" fill="#fff" stroke="#e8e0d0" stroke-width="1.4"/><circle cx="32" cy="33" r="10" fill="#fac83c"/><circle cx="28.5" cy="29.5" r="2.6" fill="#fff" opacity=".7"/></symbol>
+  <symbol id="f-tuna" viewBox="0 0 64 64"><rect x="10" y="20" width="44" height="28" fill="#508cdc"/><ellipse cx="32" cy="20" rx="22" ry="5" fill="#a0a4b0"/><ellipse cx="32" cy="48" rx="22" ry="5" fill="#508cdc"/><ellipse cx="29.4" cy="34" rx="10.4" ry="6.0" fill="#c4d0d6"/><path d="M19.0 34 a10.4 6.0 0 0 0 20.8 0z" fill="#fff"/><path d="M37.72 34 L45.0 28.6 L45.0 39.4z" fill="#c4d0d6"/><circle cx="22.64" cy="32.56" r="1.6" fill="#2a1e14"/></symbol>
+  <symbol id="f-supplement" viewBox="0 0 64 64"><g transform="rotate(-35 32 32)"><rect x="12" y="22" width="20" height="20" rx="0" fill="#fac83c"/><path d="M22 22h-0a10 10 0 0 0 0 20z" fill="#fac83c"/><circle cx="14" cy="32" r="10" fill="#fac83c"/><rect x="32" y="22" width="18" height="20" fill="#fffaf0"/><circle cx="50" cy="32" r="10" fill="#fffaf0" stroke="#e8e0d0" stroke-width="1"/><rect x="32" y="22" width="18" height="20" fill="#fffaf0"/><path d="M32 22v20" stroke="#e8e0d0" stroke-width="1"/><circle cx="12" cy="28" r="2.4" fill="#fff" opacity=".8"/></g></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></symbol>
@@ -419,57 +530,123 @@ body.dark .hint{color:#6f6c93}
 <section class="page" id="p-health">
   <div class="eyebrow">Vitamin D</div>
   <h1>Your vitamin D</h1>
-  <p class="lead">Sun, food and supplements against your daily need, estimated for you: your skin, your age, how much skin the sun reaches. Log what you eat on jarvis or here.</p>
-  <div class="winter" id="hWinter"></div>
-  <div class="hgrid">
+  <p class="lead">A personal estimate of the vitamin D you get from sun, food and supplements, and how likely you are to fall short. Start with your profile: every number below depends on it.</p>
+  <nav class="hsteps" id="hSteps"></nav>
+
+  <div class="hstep" id="hs1">
+    <div class="hhead"><span class="hn">1</span><div><h3>Your profile</h3><p>Eight questions. Your skin, age, diet and health change how much vitamin D you need and how much your skin can make. jarvis asks the same questions.</p></div></div>
+    <div class="card" id="hProfCard"></div>
+  </div>
+
+  <div class="hstep" id="hs2">
+    <div class="hhead"><span class="hn">2</span><div><h3>Same sun, different skin</h3><p>The same sunshine gives people very different amounts of vitamin D. This is why one rule for everyone does not work.</p></div></div>
     <div class="card">
-      <h2><svg class="i"><use href="#i-heart"/></svg>Today</h2>
-      <div class="vd-today">
-        <div style="position:relative;width:176px;height:176px"><svg id="hRing" width="176" height="176" viewBox="0 0 176 176"></svg>
-          <div class="ring-label"><div><b id="hPct">0%</b><span>of today's need</span></div></div></div>
-        <div>
-          <div><span class="num" id="hTot">0</span><span style="font:500 20px var(--serif);color:var(--ink-3)"> / <span id="hTgt">600</span> IU</span></div>
-          <div class="vd-legend" id="hLegend"></div>
-          <div class="vd-sugg" id="hSugg"></div>
+      <div class="sub" id="hEqSub"></div>
+      <div class="skinrows" id="hEq"></div>
+      <div class="hcols" style="margin-top:14px">
+        <div class="equity" id="hEqYou"></div>
+        <div class="equity" id="hEqNote" style="background:#f4f0fb;--d:200ms"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hstep" id="hs3">
+    <div class="hhead"><span class="hn">3</span><div><h3>Today and this week</h3><p>Sun from the badge, plus what you log here or on jarvis, against your daily need.</p></div></div>
+    <div class="hgrid">
+      <div class="card">
+        <h2><svg class="i"><use href="#i-heart"/></svg>Today</h2>
+        <div class="vd-today">
+          <div style="position:relative;width:176px;height:176px"><svg id="hRing" width="176" height="176" viewBox="0 0 176 176"></svg>
+            <div class="ring-label"><div><b id="hPct">0%</b><span>of today's need</span></div></div></div>
+          <div>
+            <div><span class="num" id="hTot">0</span><span style="font:500 20px var(--serif);color:var(--ink-3)"> / <span id="hTgt">600</span> IU</span></div>
+            <div class="vd-legend" id="hLegend"></div>
+            <div class="vd-sugg" id="hSugg"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h2><svg class="i"><use href="#i-hourglass"/></svg>Today's log</h2>
+        <ul class="tlog" id="hLog"></ul>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+          <button class="quiet" id="hUndo"><svg class="i"><use href="#i-left"/></svg>Undo last</button>
+          <button class="quiet" id="hDemo" title="Fill the last 7 days with example meals (marked demo)"><svg class="i"><use href="#i-play"/></svg>Demo week</button>
+          <button class="quiet" id="hClear" title="Remove the demo meals only"><svg class="i"><use href="#i-loop"/></svg>Clear demo</button>
         </div>
       </div>
     </div>
-    <div class="card">
-      <h2><svg class="i"><use href="#i-hourglass"/></svg>Risk of falling short</h2>
-      <div class="risk"><span class="lvl" id="hRisk">–</span><span class="pill" id="hRiskPill"></span></div>
-      <ul class="reasons" id="hReasons"></ul>
-      <div class="sub" id="hAvg" style="margin-top:10px"></div>
+    <div class="card" style="margin-top:18px">
+      <div class="foodhead">
+        <h2 style="margin:0"><svg class="i"><use href="#i-eat"/></svg>Add what you had</h2>
+        <div class="chipsel" id="hFoodFilter"></div>
+      </div>
+      <div class="sub" id="hFoodLeft" style="margin:6px 0 14px"></div>
+      <div class="fcards" id="hFoods"></div>
+      <div class="sub" style="margin-top:12px">Amounts per serving: NIH Office of Dietary Supplements. D3 comes from animals (and some lichen), D2 from plants and fungi; both count.</div>
     </div>
-  </div>
-  <div class="hgrid" style="margin-top:18px">
-    <div class="card">
+    <div class="card" style="margin-top:18px">
       <h2><svg class="i"><use href="#i-calendar"/></svg>Last 7 days</h2>
       <div class="vd-week" id="hWeek"></div>
       <div class="vd-legend"><span><i style="background:#f5a90f"></i>sun</span><span><i style="background:#e2604f"></i>food</span><span><i style="background:#3f8f4a"></i>supplement</span><span><i style="background:none;border-top:2px dashed #2e8a46;border-radius:0;height:0;width:14px"></i>daily need</span></div>
-    </div>
-    <div class="card">
-      <h2><svg class="i"><use href="#i-eat"/></svg>Log food</h2>
-      <div class="foods" id="hFoods"></div>
-      <ul class="loglist" id="hLog"></ul>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-        <button class="quiet" id="hUndo"><svg class="i"><use href="#i-left"/></svg>Undo last</button>
-        <button class="quiet" id="hDemo" title="Fill the last 7 days with example meals (marked demo)"><svg class="i"><use href="#i-play"/></svg>Demo week</button>
-        <button class="quiet" id="hClear" title="Remove the demo meals only"><svg class="i"><use href="#i-loop"/></svg>Clear demo</button>
-      </div>
+      <div class="sub" id="hAvg" style="margin-top:8px"></div>
     </div>
   </div>
-  <div class="card" style="margin-top:18px">
-    <h2><svg class="i"><use href="#i-star"/></svg>Your profile <span id="hProfNote" style="text-transform:none;letter-spacing:0;font-weight:500"></span></h2>
-    <div class="prof">
-      <div><label>Your skin colour</label><div class="skins" id="hSkin"></div><div class="sub" id="hSkinTxt" style="margin-top:6px"></div></div>
-      <div><label>Skin the sun reaches outdoors</label><div class="chipsel" id="hExp"></div></div>
-      <div><label>Age</label><div class="chipsel" id="hAge"></div></div>
-      <div><label>Daily sunscreen</label><div class="chipsel" id="hScreen"></div></div>
-      <div><label>Diet</label><div class="chipsel" id="hDiet"></div></div>
-      <div><label>BMI 30 or more</label><div class="chipsel" id="hBmi"></div></div>
-      <div><label>A condition that limits absorption (Crohn's, celiac, gastric surgery)</label><div class="chipsel" id="hAbs"></div></div>
-      <div><label>Daily vitamin D supplement</label><div class="chipsel" id="hSupp"></div></div>
-      <div><button class="quiet" id="hReset"><svg class="i"><use href="#i-loop"/></svg>Start over (jarvis asks again)</button></div>
+
+  <div class="hstep" id="hs4">
+    <div class="hhead"><span class="hn">4</span><div><h3>Your risk of falling short</h3><p>Each factor adds or removes points. Here is every one that applies to you, why it matters, and what you can do.</p></div></div>
+    <div class="card">
+      <div class="riskhead">
+        <div><div class="risk"><span class="lvl" id="hRisk">–</span><span class="pill" id="hRiskPill"></span></div><div class="sub" id="hRiskSub"></div></div>
+        <div id="hMeter"></div>
+      </div>
+      <div id="hFactors"></div>
+      <div class="fgroup" id="hFine"></div>
+    </div>
+  </div>
+
+  <div class="hstep" id="hs5">
+    <div class="hhead"><span class="hn">5</span><div><h3>The season: vitamin D winter in New York</h3><p>Whether sunlight can make vitamin D depends on how high the sun climbs at noon, not on how bright the day looks.</p></div></div>
+    <div class="winter" id="hWinter"></div>
+    <div class="card">
+      <div id="hCal"></div>
+      <div class="hcols3" id="hSeason"></div>
+    </div>
+  </div>
+
+  <div class="hstep" id="hs6">
+    <div class="hhead"><span class="hn">6</span><div><h3>For your doctor</h3><p>Your week in health numbers: vitamin D intake and how steady it is, and your daylight, which also drives your body clock, sleep and mood. D-Light estimates; a blood test measures.</p></div></div>
+    <div class="hgrid">
+      <div class="card">
+        <h2><svg class="i"><use href="#i-heart"/></svg>Vitamin D intake · last 7 days</h2>
+        <div class="ind" id="hIndD"></div>
+        <div class="srcbar" id="hSrc"></div>
+        <div class="indlist" id="hIndD2"></div>
+      </div>
+      <div class="card">
+        <h2><svg class="i"><use href="#i-sun"/></svg>Daylight and body clock · last 7 days</h2>
+        <div class="ind" id="hIndL"></div>
+        <div class="minibars" id="hLightBars"></div>
+        <div class="indlist" id="hIndL2"></div>
+      </div>
+    </div>
+    <div class="hgrid" style="margin-top:18px">
+      <div class="card docbox">
+        <h2><svg class="i"><use href="#i-star"/></svg>The blood test: 25(OH)D</h2>
+        <table class="levels">
+          <tr><th>Blood level</th><th>What it usually means (NIH)</th></tr>
+          <tr><td>under 12 ng/mL</td><td>Deficient</td></tr>
+          <tr><td>12 to 20 ng/mL</td><td>May be too low for some people</td></tr>
+          <tr><td>20 ng/mL or more</td><td>Enough for most people</td></tr>
+          <tr><td>over 50 ng/mL</td><td>May be too high</td></tr>
+        </table>
+        <p class="sub" style="margin-top:10px">D-Light cannot measure this. Your numbers here help decide whether to ask for the test.</p>
+      </div>
+      <div class="card docbox">
+        <h2><svg class="i"><use href="#i-chat"/></svg>Questions to ask</h2>
+        <ul class="qlist" id="hQs"></ul>
+        <p style="margin-top:14px">The printable page has all of this, day by day, with your profile and risk factors.</p>
+        <button id="hDoc"><svg class="i"><use href="#i-play"/></svg>Open printable summary</button>
+      </div>
     </div>
   </div>
   <p class="disclaim" id="hNote"></p>
@@ -1117,57 +1294,302 @@ function sunArc(elev){
     <path d="M60 54L${60+Math.cos(Math.PI/4)*44} ${54-Math.sin(Math.PI/4)*44}" stroke="#3f8f4a" stroke-width="1.5" stroke-dasharray="3 3" opacity=".7"/>
     <circle cx="${x}" cy="${y}" r="8" fill="#f5b014"/><text x="${x+12}" y="${y+4}" font-size="11" fill="#4b4866">${Math.round(elev)}°</text></svg>`;
 }
-function renderHealth(){
-  if(!H){ pollHealth(); return; }
+const SKIN_NAME = ["Very fair","Fair","Light brown","Medium brown","Dark brown","Very dark"];
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const STEP_NAMES = ["Profile","Same sun, different skin","Today and this week","Your risk","The season","For your doctor"];
+let hDraft = null, hEditing = false;
+const hPrev = {}, hNums = {};
+let hObs = null, hNavObs = null, hSig = null;
+function countTo(el, to, key, suffix=""){
+  const from = hNums[key] ?? 0; hNums[key] = to;
+  if(from === to){ el.textContent = to.toLocaleString() + suffix; return; }
+  const t0 = performance.now(), dur = 900, dec = String(to).includes(".") ? 1 : 0;
+  const step = now => { const k = Math.min(1, (now - t0)/dur), e = 1 - Math.pow(1-k, 3), v = from + (to - from)*e;
+    el.textContent = (dec ? v.toFixed(1) : Math.round(v).toLocaleString()) + suffix; if(k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function runCounts(sec){
+  sec.querySelectorAll("[data-num]").forEach(el=>{ const v = el.dataset.v;
+    if(/^-?\d+(\.\d+)?$/.test(v)) countTo(el, sec.classList.contains("in") ? +v : 0, el.dataset.num); });
+}
+function watchSteps(){
+  if(hObs) return;
+  hObs = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); hObs.unobserve(e.target);
+      runCounts(e.target); if(e.target.id === "hs3") renderToday(); } }), {threshold:.12});
+  document.querySelectorAll(".hstep").forEach(el=>hObs.observe(el));
+  hNavObs = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const n = e.target.id.slice(2);
+      document.querySelectorAll("#hSteps a").forEach(a=>a.classList.toggle("cur", a.dataset.s === n)); } }), {rootMargin:"-35% 0px -60% 0px"});
+  document.querySelectorAll(".hstep").forEach(el=>hNavObs.observe(el));
+}     // the first-time profile: answers kept here until Save
+
+// ---- step 1: profile
+const PQ = [   // [key, question, why, options() -> [[value, label]]]
+  ["skin", "Your skin colour", "Darker skin needs more sun for the same vitamin D.", ()=>SKIN_NAME.map((n,i)=>[i+1,n])],
+  ["exposure", "Skin the sun reaches outdoors", "More uncovered skin makes more vitamin D.", ()=>Object.entries(H.exposure)],
+  ["age", "Age", "Sets your daily need; after 70 the skin makes about half as much.", ()=>[["under18","Under 18 · 600 IU"],["under70","18 to 70 · 600 IU"],["70plus","Over 70 · 800 IU"]]],
+  ["sunscreen", "Daily sunscreen", "Protects your skin and blocks most of the UVB that makes vitamin D.", ()=>[[false,"No"],[true,"Yes"]]],
+  ["diet", "What you eat", "So food tips only suggest what you actually eat.", ()=>Object.entries(H.diets||{})],
+  ["bmi30", "BMI 30 or more", "Vitamin D is stored in body fat, so more is needed.", ()=>[[false,"No / not sure"],[true,"Yes"]]],
+  ["absorption", "Crohn's, celiac or stomach surgery", "These reduce how much is absorbed from food.", ()=>[[false,"No"],[true,"Yes"]]],
+  ["supplement_iu", "Daily vitamin D supplement", "Counted on the days you log it.", ()=>[[0,"None"],[400,"400 IU"],[1000,"1000 IU"],[2000,"2000 IU"]]],
+];
+function profileLabel(k, v){ const q = PQ.find(x=>x[0]===k); const o = q && q[3]().find(([x])=>String(x)===String(v)); return o ? o[1] : v; }
+function renderProfile(){
+  const p = H.profile, first = !p.set, cur = first ? (hDraft ||= {...p}) : p;
+  const card = $("hProfCard");
+  if(!first && !hEditing){
+    card.innerHTML = `<div class="needbox"><div><div class="num">${H.target_iu} IU</div><div class="sub">your daily need</div></div>
+        <div style="font-size:14px;color:var(--ink-2)">Set from your age group (NIH: 600 IU a day for ages 1–70, 800 IU over 70). Everything below is estimated for this profile.</div></div>
+      <div class="profsum">${PQ.map(([k,q])=>`<span>${q}: <b>${esc(String(profileLabel(k,p[k])))}</b></span>`).join("")}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button id="hEdit"><svg class="i"><use href="#i-star"/></svg>Edit profile</button>
+      <button class="quiet" id="hReset"><svg class="i"><use href="#i-loop"/></svg>Start over (jarvis asks again)</button></div>`;
+    $("hEdit").onclick = ()=>{ hEditing = true; renderProfile(); };
+    $("hReset").onclick = ()=>{ if(confirm("Clear the profile? jarvis will ask the questions again.")){ hDraft = null; healthPost("api/health/profile",{reset:true}); } };
+    return;
+  }
+  card.innerHTML = (first ? `<div class="needbox" style="background:#fbf3e4;border-color:#f0dfbd"><div style="font-size:15px;color:var(--ink)"><b>Start here.</b> Answer the eight questions, then save. Nothing leaves this device: the profile is stored on the sunflower.</div></div>` : "")
+    + PQ.map(([k,q,why,opts])=>`<div class="pq"><div class="qh"><b>${q}</b><span>${why}</span></div><div class="chipsel${k==="skin"?" skins big":""}" data-k="${k}">${
+        opts().map(([v,l])=>`<button class="${String(cur[k])===String(v)?"on":""}" data-v="${v}">${k==="skin"?`<i style="background:${SKIN_COL[v]}"></i>`:""}${esc(String(l))}</button>`).join("")}</div></div>`).join("")
+    + `<div style="display:flex;gap:8px;margin-top:12px">${first ? `<button id="hSave"><svg class="i"><use href="#i-heart"/></svg>Save my profile</button>` : `<button id="hDone">Done</button>`}</div>`;
+  card.querySelectorAll(".chipsel").forEach(g=>g.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    const k = g.dataset.k, raw = b.dataset.v, v = raw==="true" ? true : raw==="false" ? false : /^\d+$/.test(raw) ? +raw : raw;
+    if(first){ hDraft[k] = v; renderProfile(); } else healthPost("api/health/profile",{[k]: v});
+  }));
+  if(first) $("hSave").onclick = async ()=>{ await healthPost("api/health/profile", hDraft); hDraft = null; document.getElementById("hs2").scrollIntoView({behavior:"smooth"}); };
+  else $("hDone").onclick = ()=>{ hEditing = false; renderProfile(); };
+}
+
+// ---- step 2: same sun, different skin
+function renderEquity(){
+  const c = H.skin_compare; if(!c) return;
+  const max = Math.max(...c.rows.map(r=>r.iu)) || 1, me = c.rows.find(r=>r.skin===c.you);
+  $("hEqSub").textContent = `Vitamin D from ${c.minutes} minutes of summer noon sun (UV index ${c.uvi}), with your exposure, age and sunscreen. Only the skin colour changes.`;
+  $("hEq").innerHTML = c.rows.map((r,i)=>`<div class="skinrow${r.skin===c.you?" you":""}" style="--i:${i}"><div class="sw"><i style="background:${SKIN_COL[r.skin]}"></i>${SKIN_NAME[r.skin-1]}${r.skin===c.you?" (you)":""}</div>
+    <div class="bar"><div style="width:${Math.max(3,100*r.iu/max)}%"></div></div><div class="min">${r.iu} IU · ${r.minutes_for_need} min for ${c.target_iu} IU</div></div>`).join("");
+  const lo = c.rows[0], hi = c.rows[c.rows.length-1];
+  $("hEqYou").innerHTML = `<b style="display:block;color:var(--ink);margin-bottom:4px">For you</b>In summer, about <b>${me.minutes_for_need} minutes</b> of midday sun on ${esc(H.exposure[H.profile.exposure].toLowerCase())} would make your ${c.target_iu} IU. ${H.vitd_winter ? "Right now, in winter, no amount of sun will: see step 5." : "Keep it short of sunburn: pink skin means too long."}`;
+  $("hEqNote").innerHTML = `<b style="display:block;color:var(--ink);margin-bottom:4px">Why it matters: health equity</b>Melanin protects against UV, so the darkest skin needs about <b>${Math.round(hi.minutes_for_need/lo.minutes_for_need)} times longer</b> in the same sun (${lo.minutes_for_need} vs ${hi.minutes_for_need} min). In US national surveys, low vitamin D is several times more common among Black and Hispanic adults, yet most advice gives everyone the same "15 minutes of sun".`;
+}
+
+// ---- step 3: today and the week
+const GROUP_BG = {"Oily fish":"#fde8de","Fish":"#e6eef6","Plant":"#eaf4e0","Dairy":"#e8f0fb","Fortified":"#f1ecfb","Egg":"#fdf4d8","Supplement":"#e8f5ea"};
+const FOOD_FILTERS = [["all","All"],["fish","Fish"],["dairy","Dairy and egg"],["plant","Plant and fortified"]];
+const inFilter = (g, f) => f==="all" || (f==="fish" && /Fish/.test(g)) || (f==="dairy" && /Dairy|Egg/.test(g)) || (f==="plant" && /Plant|Fortified/.test(g));
+let hFoodFilter = "all";
+function foodInfo(key){
+  if(key === "supplement"){ const d = H.profile.supplement_iu || 1000;
+    return {key, name:"Vitamin D supplement", serving:"1 tablet", iu:d, group:"Supplement", form:"D3 (usually)", note:"The most reliable source in winter. Take it with a meal that has some fat.", diets:["all","pescatarian","vegetarian"]}; }
+  return H.foods.find(f=>f.key===key) || (H.today.entries.find(e=>e.food===key) ? {key, name:key, iu:0, group:"Fish"} : null);
+}
+function renderFoods(){
+  const tgt = H.target_iu, left = Math.max(0, tgt - H.today.total_iu), counts = {};
+  H.today.entries.forEach(e=>counts[e.food] = (counts[e.food]||0) + 1);
+  $("hFoodFilter").innerHTML = FOOD_FILTERS.map(([k,l])=>`<button class="${hFoodFilter===k?"on":""}" data-f="${k}">${l}</button>`).join("");
+  $("hFoodFilter").querySelectorAll("button").forEach(b=>b.onclick=()=>{ hFoodFilter = b.dataset.f; renderFoods(); });
+  $("hFoodLeft").innerHTML = left ? `<b style="color:var(--ink)">${left} IU</b> left today. Tap what you had; one serving each time.` : `Today's ${tgt} IU is covered. Logging more still counts toward the week.`;
+  const diet = H.profile.diet, dietName = (H.diets||{})[diet];
+  const cards = ["supplement", ...H.foods.map(f=>f.key)].map(foodInfo).filter(f=>inFilter(f.group, hFoodFilter) || (f.key==="supplement" && hFoodFilter==="all"));
+  $("hFoods").innerHTML = cards.map((f,i)=>{
+    const pct = Math.round(100*f.iu/tgt), covers = left > 0 && f.iu >= left, n = counts[f.key] || 0;
+    const tags = [`<span>${f.group}</span>`, `<span>${f.form}</span>`, ...(f.diets.includes("vegan") ? [`<span class="v">Vegan</span>`] : f.diets.includes("vegetarian") ? [`<span class="v">Vegetarian</span>`] : [])];
+    return `<button class="fcard${f.key==="supplement"?" supp":""}${f.key==="supplement"&&n?" taken":""}" data-food="${f.key}" style="--d:${i*50}ms">
+      <div class="pic" style="background:${GROUP_BG[f.group]||"#f3eee3"}"><svg><use href="#f-${f.key}"/></svg>${n?`<span class="cnt">×${n}</span>`:""}</div>
+      <div><div class="top"><b>${esc(f.name)}</b><span class="iu">${f.iu} IU</span></div>
+        <div class="srv">${esc(f.serving)}</div>
+        <div class="pbar"><i style="width:${Math.min(100,pct)}%"></i></div>
+        <div class="pct">${pct}% of your daily need${covers?` · <b>covers what's left today</b>`:""}</div>
+        <div class="tags">${tags.join("")}</div>
+        <div class="note">${esc(f.note||"")}</div></div>
+      <span class="add">${f.key==="supplement"&&n?"Logged today":"+ Add"}</span></button>`; }).join("")
+    + (diet && diet!=="all" ? "" : "");
+  $("hFoods").querySelectorAll(".fcard").forEach(b=>b.onclick=()=>{ b.classList.remove("hit"); void b.offsetWidth; b.classList.add("hit");
+    healthPost("api/health/food",{food:b.dataset.food, source:"web"}); });
+}
+function renderLog(){
   const t = H.today, tgt = H.target_iu;
-  $("hWinter").innerHTML = sunArc(H.noon_elevation) + (H.vitd_winter
-    ? `<div><b>Vitamin D winter: the noon sun is only ${Math.round(H.noon_elevation)}° high.</b><div class="sub" style="font-size:14px;color:var(--ink-2)">Below about 45°, almost no UVB reaches the skin, so sunlight makes little or no vitamin D. Daylight still matters for mood and sleep; vitamin D has to come from food or a supplement.</div></div>`
-    : `<div><b>The noon sun is ${Math.round(H.noon_elevation)}° high: your skin can make vitamin D.</b><div class="sub" style="font-size:14px;color:var(--ink-2)">A short time outside around midday, with skin uncovered, counts. Mind the UV: no sunburn.</div></div>`);
-  // ring: three arcs stacked
+  if(!t.entries.length){ $("hLog").innerHTML = `<li class="empty"><svg width="44" height="44"><use href="#f-egg"/></svg>Nothing logged yet today. Add a food below, or on jarvis.</li>`; return; }
+  let run = 0;
+  const rows = t.entries.slice().sort((a,b)=>a.at-b.at).map(e=>{ run += e.iu; const f = foodInfo(e.food) || {group:"Fish"};
+    const src = e.source==="jarvis" ? "on jarvis" : e.source==="demo" ? "demo" : "on the web";
+    return `<li><span class="tp" style="background:${GROUP_BG[f.group]||"#f3eee3"}"><svg><use href="#f-${e.food}"/></svg></span>
+      <div><b>${esc(e.name)}</b><span class="m">${hhmm(e.at)} · ${src}</span></div>
+      <div class="r"><b>+${e.iu} IU</b><span class="m">${run} / ${tgt}</span><span class="cum"><i style="width:${Math.min(100,100*run/tgt)}%"></i></span></div></li>`; });
+  $("hLog").innerHTML = rows.reverse().join("");
+}
+function renderToday(){
+  const t = H.today, tgt = H.target_iu;
   const C = 2*Math.PI*74, parts = [["#f5a90f",t.sun_iu],["#e2604f",t.food_iu],["#3f8f4a",t.supplement_iu]];
-  let off = 0, arcs = `<circle cx="88" cy="88" r="74" fill="none" stroke="#f3ecdc" stroke-width="16"/>`;
-  for(const [col,v] of parts){ const len = Math.min(C-off, C*v/tgt); if(len>0){ arcs += `<circle cx="88" cy="88" r="74" fill="none" stroke="${col}" stroke-width="16" stroke-dasharray="${len} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 88 88)"/>`; off += len; } }
-  $("hRing").innerHTML = arcs;
-  $("hPct").textContent = Math.round(100*t.total_iu/tgt)+"%";
-  $("hTot").textContent = t.total_iu.toLocaleString(); $("hTgt").textContent = tgt;
+  const ring = $("hRing");
+  if(!ring.querySelector(".arc")){
+    ring.innerHTML = `<circle cx="88" cy="88" r="74" fill="none" stroke="#f3ecdc" stroke-width="16"/>` + parts.map(([col])=>`<circle class="arc" cx="88" cy="88" r="74" fill="none" stroke="${col}" stroke-width="16" stroke-linecap="butt" style="stroke-dasharray:0 ${C};stroke-dashoffset:0" transform="rotate(-90 88 88)"/>`).join("");
+    ring.getBoundingClientRect();
+  }
+  const seen = $("hs3").classList.contains("in");
+  let off = 0; const arcs = ring.querySelectorAll(".arc");
+  parts.forEach(([col,v],i)=>{ const len = seen ? Math.max(0, Math.min(C-off, C*v/tgt)) : 0;
+    arcs[i].style.strokeDasharray = `${len} ${C}`; arcs[i].style.strokeDashoffset = `${-off}`; off += len; });
+  if(seen && hPrev.total != null && hPrev.total !== t.total_iu){ const w = ring.parentElement; w.classList.remove("ringpop"); void w.offsetWidth; w.classList.add("ringpop"); }
+  countTo($("hTot"), seen ? t.total_iu : 0, "tot");
+  countTo($("hPct"), seen ? Math.round(100*t.total_iu/tgt) : 0, "pct", "%");
+  if(seen) hPrev.total = t.total_iu;
+  $("hTgt").textContent = tgt;
   const summer = H.vitd_winter && t.sun_iu_if_summer > 0 ? ` (in summer this UV would give ~${t.sun_iu_if_summer} IU)` : "";
   $("hLegend").innerHTML = `<span><i style="background:#f5a90f"></i>sun ${t.sun_iu} IU${summer}</span><span><i style="background:#e2604f"></i>food ${t.food_iu} IU</span><span><i style="background:#3f8f4a"></i>supplement ${t.supplement_iu} IU</span>`;
   $("hSugg").textContent = H.suggestion;
-  const [bg, fg] = RISK_COL[H.risk.level];
-  $("hRisk").textContent = H.risk.level; $("hRisk").style.color = fg;
-  $("hRiskPill").textContent = "estimate"; $("hRiskPill").style.cssText = `background:${bg};color:${fg}`;
-  $("hReasons").innerHTML = H.risk.reasons.map(r=>`<li>${esc(r)}</li>`).join("") || "<li>Nothing stands out this week.</li>";
-  $("hAvg").textContent = `7-day average ${H.week_avg_iu} IU a day of ${tgt} IU`+(H.week_gap_iu?` · about ${H.week_gap_iu} IU a day short`:" · covered")+` · supplement on ${H.supplement_days} of 7 days`;
-  // week bars
-  const top = Math.max(tgt*1.4, ...H.week.map(w=>w.total_iu)), px = v=>140*v/top;
-  $("hWeek").innerHTML = H.week.map(w=>{ const d = new Date(w.date+"T12:00:00");
-      return `<div><div class="col" title="${w.total_iu} IU"><i style="height:${px(w.supplement_iu)}px;background:#3f8f4a"></i><i style="height:${px(w.food_iu)}px;background:#e2604f"></i><i style="height:${px(w.sun_iu)}px;background:#f5a90f"></i></div><div class="lab">${d.toLocaleDateString(undefined,{weekday:"short"})}</div></div>`; }).join("")
-    + `<div class="tline" style="bottom:${24+px(tgt)}px"><span>${tgt} IU</span></div>`;
-  // foods
-  const supp = H.profile.supplement_iu || 1000;
-  $("hFoods").innerHTML = `<button class="supp" data-food="supplement"><b>Supplement</b><span>${supp} IU · took it today</span></button>` +
-    H.foods.map(f=>`<button data-food="${f.key}"><b>${esc(f.name)}</b><span>${esc(f.serving)} · ${f.iu} IU</span></button>`).join("");
-  $("hFoods").querySelectorAll("button").forEach(b=>b.onclick=()=>healthPost("api/health/food",{food:b.dataset.food, source:"web"}));
-  $("hLog").innerHTML = t.entries.length ? t.entries.slice().reverse().map(e=>`<li><span>${esc(e.name)} <span class="sub">${hhmm(e.at)}${e.source==="jarvis"?" · jarvis":e.source==="demo"?" · demo":""}</span></span><b>${e.iu} IU</b></li>`).join("") : `<li><span class="sub">Nothing logged today yet.</span></li>`;
+  renderFoods(); renderLog();
   $("hUndo").disabled = !t.entries.length; $("hUndo").onclick = ()=>healthPost("api/health/food",{undo:true});
   $("hDemo").onclick = ()=>healthPost("api/demo/vitd",{action:"fill"});
   $("hClear").onclick = ()=>healthPost("api/demo/vitd",{action:"clear"});
-  // profile
-  const p = H.profile;
-  $("hProfNote").textContent = p.set ? "" : "· not set yet: defaults shown (set it on jarvis or here)";
-  $("hSkin").innerHTML = [1,2,3,4,5,6].map(k=>`<button class="${p.skin===k?"on":""}" style="background:${SKIN_COL[k]}" data-v="${k}" title="${esc(H.skin_types[k])}">${["I","II","III","IV","V","VI"][k-1]}</button>`).join("");
-  $("hSkinTxt").textContent = ["Very fair","Fair","Light brown","Medium brown","Dark brown","Very dark"][p.skin-1]+". Darker skin needs more sun for the same vitamin D.";
-  $("hExp").innerHTML = Object.entries(H.exposure).map(([k,v])=>`<button class="${p.exposure===k?"on":""}" data-v="${k}">${esc(v)}</button>`).join("");
-  $("hAge").innerHTML = [["under18","Under 18 · 600 IU"],["under70","18 to 70 · 600 IU"],["70plus","Over 70 · 800 IU"]].map(([k,v])=>`<button class="${p.age===k?"on":""}" data-v="${k}">${v}</button>`).join("");
-  const yn = (id, key)=>{ $(id).innerHTML = [[false,"No"],[true,"Yes"]].map(([v,l])=>`<button class="${p[key]===v?"on":""}" data-v="${v}">${l}</button>`).join("");
-    $(id).querySelectorAll("button").forEach(b=>b.onclick=()=>healthPost("api/health/profile",{[key]: b.dataset.v==="true"})); };
-  yn("hScreen","sunscreen"); yn("hBmi","bmi30"); yn("hAbs","absorption");
-  $("hDiet").innerHTML = Object.entries(H.diets||{}).map(([k,v])=>`<button class="${p.diet===k?"on":""}" data-v="${k}">${esc(v)}</button>`).join("");
-  $("hDiet").querySelectorAll("button").forEach(b=>b.onclick=()=>healthPost("api/health/profile",{diet:b.dataset.v}));
-  $("hReset").onclick = ()=>{ if(confirm("Clear the profile? jarvis will ask the questions again.")) healthPost("api/health/profile",{reset:true}); };
-  $("hSupp").innerHTML = [0,400,1000,2000].map(v=>`<button class="${p.supplement_iu===v?"on":""}" data-v="${v}">${v?v+" IU":"None"}</button>`).join("");
-  const bind = (id, key, num)=>$(id).querySelectorAll("button").forEach(b=>b.onclick=()=>healthPost("api/health/profile",{[key]: num? +b.dataset.v : b.dataset.v}));
-  bind("hSkin","skin",true); bind("hExp","exposure"); bind("hAge","age"); bind("hSupp","supplement_iu",true);
+  const top = Math.max(tgt*1.4, ...H.week.map(w=>w.total_iu)), px = v=>140*Math.min(v,top)/top;
+  $("hWeek").innerHTML = H.week.map(w=>{ const d = new Date(w.date+"T12:00:00");
+      return `<div><div class="col" title="${w.total_iu} IU"><i style="height:${px(w.supplement_iu)}px;background:#3f8f4a"></i><i style="height:${px(w.food_iu)}px;background:#e2604f"></i><i style="height:${px(w.sun_iu)}px;background:#f5a90f"></i></div><div class="lab">${d.toLocaleDateString(undefined,{weekday:"short"})} · ${w.total_iu}</div></div>`; }).join("")
+    + `<div class="tline" style="bottom:${24+px(tgt)}px"><span>${tgt} IU</span></div>`;
+  $("hAvg").textContent = `7-day average ${H.week_avg_iu} IU a day of ${tgt} IU`+(H.week_gap_iu?` · about ${H.week_gap_iu} IU a day short`:" · covered")+` · supplement on ${H.supplement_days} of 7 days. Vitamin D is stored for weeks, so the average matters more than any one day.`;
+}
+
+// ---- step 4: risk
+function renderRisk(){
+  const r = H.risk, [bg, fg] = RISK_COL[r.level], pts = r.points;
+  $("hRisk").textContent = r.level; $("hRisk").style.color = fg;
+  $("hRiskPill").textContent = `${pts} point${pts===1?"":"s"}`; $("hRiskPill").style.cssText = `background:${bg};color:${fg}`;
+  $("hRiskSub").textContent = "0 to 2 points: low · 3 to 4: moderate · 5 or more: high. An estimate to guide habits, not a diagnosis.";
+  const W = 420, seg = [[0,3,"#e3f3e5","Low"],[3,5,"#fbf1d6","Moderate"],[5,9,"#fde3dd","High"]], x = v => 10 + (W-20)*Math.max(0,Math.min(9,v))/9;
+  $("hMeter").innerHTML = `<svg viewBox="0 0 ${W} 58" width="100%">${seg.map(([a,b,c,l])=>`<rect x="${x(a)}" y="14" width="${x(b)-x(a)}" height="18" fill="${c}"/><text x="${(x(a)+x(b))/2}" y="52" text-anchor="middle" font-size="12" fill="#8a87a3">${l}</text>`).join("")}
+    <g class="mk" style="--dx:${x(0)-x(pts)}px"><path d="M${x(pts)} 10 l-7 -9 h14z" fill="${fg}"/><rect x="${x(pts)-1.5}" y="10" width="3" height="26" fill="${fg}"/></g></svg>`;
+  const GROUPS = [["habit","You can change"],["body","Your body: good to know"],["season","The season"],["helps","Helping you"]];
+  const PT = {habit:["#fde8e4","#b3402f"], body:["#efe9fb","#5b3fc0"], season:["#e8f0fb","#2f5fa8"], helps:["#e3f3e5","#2e7a3a"]};
+  let hFi = 0;
+  $("hFactors").innerHTML = GROUPS.map(([k,label])=>{ const g = r.factors.filter(f=>f.kind===k); if(!g.length) return "";
+      return `<div class="fgroup"><h4>${label}</h4>${g.map(f=>`<div class="factor" style="--d:${(hFi++)*110}ms"><span class="pt" style="background:${PT[k][0]};color:${PT[k][1]}">${f.points>0?"+"+f.points:f.points}</span><div><b>${esc(f.text)}</b><span class="why">${esc(f.why||"")}</span><span class="act">${esc(f.action)}</span></div></div>`).join("")}</div>`; }).join("")
+    || `<div class="sub">Nothing stands out this week.</div>`;
+  const p = H.profile, fine = [];
+  if(p.skin < 5) fine.push("Skin colour"); if(p.age !== "70plus") fine.push("Age"); if(!p.bmi30) fine.push("BMI");
+  if(!p.absorption) fine.push("Absorption"); if(p.diet !== "vegan") fine.push("Diet has vitamin D foods");
+  if(H.week_avg_iu >= H.target_iu) fine.push("7-day intake"); if(H.sun_min_avg != null && H.sun_min_avg >= 15) fine.push("Time outside");
+  $("hFine").innerHTML = fine.length ? `<h4>No extra risk from</h4><div class="fine">${fine.map(f=>`<span>${f}</span>`).join("")}</div>` : "";
+}
+
+// ---- step 5: the season
+function renderSeason(){
+  $("hWinter").innerHTML = sunArc(H.noon_elevation) + (H.vitd_winter
+    ? `<div><b>Today the noon sun is only ${Math.round(H.noon_elevation)}° high: vitamin D winter.</b><div class="sub" style="font-size:14px;color:var(--ink-2)">Below about 45°, the atmosphere filters out the UVB that makes vitamin D, even on a clear, bright day. Daylight still matters for mood and sleep.</div></div>`
+    : `<div><b>Today the noon sun is ${Math.round(H.noon_elevation)}° high: your skin can make vitamin D.</b><div class="sub" style="font-size:14px;color:var(--ink-2)">A short time outside around midday, with skin uncovered, counts. No sunburn.</div></div>`);
+  const c = H.calendar; if(!c) return;
+  const W = 760, Hh = 200, L = 34, B = 160, top = 22, xs = i => L + 18 + i*(W-L-36)/11, ys = e => B - (e/80)*(B-top), cw = (W-L-36)/11;
+  const now = new Date(), mi = now.getMonth() + (now.getDate()-15)/30;
+  let g = `<svg viewBox="0 0 ${W} ${Hh}" width="100%" style="display:block">`;
+  c.months.forEach((m,i)=>{ g += `<rect x="${xs(i)-cw/2}" y="${top}" width="${cw}" height="${B-top}" fill="${m.winter?"#e8eef9":"#fdf6e3"}"/>`; });
+  g += `<line x1="${L}" x2="${W-6}" y1="${ys(c.threshold)}" y2="${ys(c.threshold)}" stroke="#2f5fa8" stroke-dasharray="5 4"/><text x="${L+4}" y="${ys(c.threshold)-6}" font-size="12" fill="#2f5fa8">${c.threshold}°</text>`;
+  g += `<polyline class="sunline" pathLength="1" points="${c.months.map((m,i)=>`${xs(i)},${ys(m.elevation)}`).join(" ")}" fill="none" stroke="#f5a90f" stroke-width="3"/>`;
+  c.months.forEach((m,i)=>{ g += `<g class="sunpt" style="--i:${i}"><circle cx="${xs(i)}" cy="${ys(m.elevation)}" r="4" fill="#f5a90f"/><text x="${xs(i)}" y="${ys(m.elevation)-9}" text-anchor="middle" font-size="11" fill="#4b4866">${Math.round(m.elevation)}°</text></g>
+    <text x="${xs(i)}" y="${B+16}" text-anchor="middle" font-size="12" fill="#4b4866">${MONTHS[i]}</text><text x="${xs(i)}" y="${B+32}" text-anchor="middle" font-size="10" fill="${m.winter?"#2f5fa8":"#b07a12"}">${m.winter?"food":"sun + food"}</text>`; });
+  const tx = xs(Math.max(0,Math.min(11,mi)));
+  g += `<line class="todayline" x1="${tx}" x2="${tx}" y1="${top}" y2="${B}" stroke="#e2604f" stroke-width="2"/><text x="${tx>W-100?tx-5:tx+5}" y="${top+12}" text-anchor="${tx>W-100?"end":"start"}" font-size="12" font-weight="700" fill="#e2604f">today</text></svg>`;
+  $("hCal").innerHTML = `<div class="sub" style="margin-bottom:6px">Noon sun height in New York on the 15th of each month. Blue months: below 45°, no vitamin D from the sun.</div>` + g;
+  const wi = c.months.map(m=>m.winter), first = wi.findIndex((w,i)=>w && !wi[(i+11)%12]), last = wi.findIndex((w,i)=>w && !wi[(i+1)%12]);
+  const me = (H.skin_compare.rows.find(r=>r.skin===H.skin_compare.you) || {}).minutes_for_need;
+  const back = c.sun_back ? new Date(c.sun_back+"T12:00").toLocaleDateString([], {month:"long", day:"numeric"}) : null;
+  $("hSeason").innerHTML = `
+    <div style="background:#e8eef9;--d:900ms"><b>${MONTHS[first]} to ${MONTHS[last]}: food and supplements</b>${back ? `The sun is strong enough again around <b>${back}</b>, in ${c.days_left} days. Until then, plan a vitamin D food every day (step 3).` : "Plan a vitamin D food every day."}</div>
+    <div style="background:#fdf6e3;--d:1050ms"><b>${MONTHS[(last+1)%12]} to ${MONTHS[(first+11)%12]}: sun + food</b>Around midday, about <b>${me} minutes</b> on ${esc(H.exposure[H.profile.exposure].toLowerCase())} makes your daily need (your skin, step 2). Earlier or later in the day counts less.</div>
+    <div style="background:#eef7ef;--d:1200ms"><b>All year: daylight for mood and sleep</b>Bright morning light sets your body clock, even in winter when it makes no vitamin D. That is what the badge and your daily goal track.</div>`;
+}
+
+// ---- step 6: for your doctor
+let hTi = 0;
+const tile = (key, val, unit, label, why) => `<div style="--d:${(hTi++%4)*90}ms"><span class="k">${label}</span><b><span data-num="${key}" data-v="${val ?? ""}">${val ?? "–"}</span>${unit && val != null ? `<small>${unit}</small>` : ""}</b><span class="w">${why}</span></div>`;
+const dayName = d => new Date(d+"T12:00").toLocaleDateString(undefined,{weekday:"short"});
+function renderDoctor(){
+  const I = H.indicators || {}, tgt = H.target_iu, p = H.profile;
+  $("hIndD").innerHTML =
+      tile("avg", H.week_avg_iu, "IU", "7-day average a day", `Need: ${tgt} IU. Stored for weeks, so the average matters most.`)
+    + tile("met", I.days_need_met, "/ 7", "Days the need was met", "How steady intake is, not just the total.")
+    + tile("supp", H.supplement_days, "/ 7", "Days with a supplement", p.supplement_iu ? `Your dose: ${p.supplement_iu} IU.` : "No supplement in your profile.")
+    + tile("logged", I.logged_days, "/ 7", "Days with food logged", "Fewer logged days make the estimate less sure.");
+  const sh = I.share || {sun_iu:0, food_iu:0, supplement_iu:0};
+  $("hSrc").innerHTML = `<div class="k" style="font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:6px">Where this week's vitamin D came from</div>
+    <div class="bar"><i style="width:${sh.sun_iu}%;background:#f5a90f"></i><i style="width:${sh.food_iu}%;background:#e2604f"></i><i style="width:${sh.supplement_iu}%;background:#3f8f4a"></i></div>
+    <div class="lg"><span>Sun ${sh.sun_iu}%</span><span>Food ${sh.food_iu}%</span><span>Supplement ${sh.supplement_iu}%</span></div>`;
+  const tf = (I.top_foods||[]).map(f=>`${esc(f.name)} ×${f.times}`).join(", ") || "none logged";
+  $("hIndD2").innerHTML = `<div><span>Main food sources</span><b>${tf}</b></div>
+    <div><span>Lowest day</span><b>${I.lowest_day ? `${new Date(I.lowest_day.date+"T12:00").toLocaleDateString(undefined,{weekday:"long", month:"short", day:"numeric"})}, ${I.lowest_day.iu} IU` : "–"}</b></div>
+    <div><span>Estimated risk of falling short</span><b style="text-transform:capitalize">${H.risk.level} (${H.risk.points} points)</b></div>`;
+  $("hIndL").innerHTML =
+      tile("sun", I.sun_min_avg, "min", "Bright light a day", "Light strong enough to count, from the badge.")
+    + tile("morn", I.morning_min_avg, "min", "Before noon, a day", "Morning light sets the body clock: better sleep and mood.")
+    + tile("out", I.days_outside_15, "/ 7", "Days with 15+ min outside", "Regular daylight matters more than one long day.")
+    + tile("first", I.first_light_avg, "", "First bright light, average", "Earlier daylight helps keep the body clock on time.");
+  const days = I.daily || [], mx = Math.max(15, ...days.map(d=>d.sun_min));
+  $("hLightBars").innerHTML = days.map((d,i)=>`<div style="--i:${i}"><div class="c" title="${d.sun_min} min (${d.morning_min} before noon)"><i style="height:${74*Math.max(0,d.sun_min-d.morning_min)/mx}px;background:#f5c35a"></i><i style="height:${74*d.morning_min/mx}px;background:#e08a12"></i></div><div class="l">${dayName(d.date)}</div></div>`).join("");
+  $("hIndL2").innerHTML = `<div><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#e08a12;margin-right:5px"></i>before noon <i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#f5c35a;margin:0 5px 0 10px"></i>afternoon</span><b>${I.days_worn ?? 0} of 7 days with the badge worn</b></div>
+    <div><span>Highest UV index</span><b>${I.max_uvi ?? 0}</b></div>
+    <div><span>UV dose this week</span><b>${I.uv_dose_week ?? 0} J/m²</b></div>`;
+  const qs = ["Should I have my vitamin D level (25(OH)D) checked?", "Do I need a supplement in winter, and how much?"];
+  if(p.skin >= 5) qs.push("Does my skin colour change how much vitamin D I need?");
+  if(p.absorption) qs.push("Does my condition affect how I absorb vitamin D?");
+  if(p.bmi30) qs.push("Do I need more vitamin D because of my weight?");
+  if(p.age === "70plus") qs.push("Should I also think about calcium and bone health?");
+  if(p.diet === "vegan") qs.push("Which vegan supplements (D2 or D3) are right for me?");
+  if(I.morning_min_avg != null && I.morning_min_avg < 10) qs.push("I get little morning daylight: could that affect my sleep or mood in winter?");
+  $("hQs").innerHTML = qs.map(q=>`<li>${esc(q)}</li>`).join("");
+  $("hDoc").onclick = doctorSummary;
+}
+function doctorSummary(){
+  const p = H.profile, w = H.week, f = (H.risk.factors||[]), I = H.indicators;
+  const rows = w.map(d=>`<tr><td>${new Date(d.date+"T12:00").toLocaleDateString([], {weekday:"short", month:"short", day:"numeric"})}</td><td>${d.sun_iu}</td><td>${d.food_iu}</td><td>${d.supplement_iu}</td><td><b>${d.total_iu}</b></td><td>${(I.daily.find(x=>x.date===d.date)||{}).sun_min ?? "–"}</td></tr>`).join("");
+  const html = `<!doctype html><html><head><meta charset="utf-8"><title>Vitamin D summary</title><style>
+    body{font:15px/1.45 -apple-system,Helvetica,Arial,sans-serif;color:#1c1a33;max-width:720px;margin:28px auto;padding:0 20px}
+    h1{font:600 26px Georgia,serif;margin:0 0 4px}h2{font-size:14px;margin:22px 0 8px;text-transform:uppercase;letter-spacing:.6px;color:#4b4866}
+    table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e2d9c6;padding:6px 8px;text-align:left}th{font-size:13px;color:#4b4866}
+    .k{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.k div{border:1px solid #e2d9c6;border-radius:10px;padding:10px;font-size:13px}.k b{display:block;font-size:22px}
+    .note{font-size:12.5px;color:#6b6885;margin-top:24px;border-top:1px solid #e2d9c6;padding-top:10px}</style></head><body>
+    <h1>Vitamin D: 7-day summary</h1><div>D-Light · ${new Date().toLocaleDateString([], {year:"numeric", month:"long", day:"numeric"})} · New York (noon sun today ${H.noon_elevation}°${H.vitd_winter?", vitamin D winter":""})</div>
+    <h2>At a glance</h2><div class="k"><div><b>${H.week_avg_iu}</b>IU a day (7-day average)</div><div><b>${H.target_iu}</b>IU daily need (age group)</div>
+      <div><b>${H.supplement_days} / 7</b>days with a supplement</div><div><b>${H.sun_min_avg ?? "–"}</b>min of bright light a day</div></div>
+    <p>Estimated risk of falling short: <b style="text-transform:capitalize">${H.risk.level}</b> (${H.risk.points} points; 5 or more is high).</p>
+    <h2>Health indicators</h2><table>
+      <tr><td>Days the daily need was met</td><td>${I.days_need_met} / 7</td></tr>
+      <tr><td>Days with food logged</td><td>${I.logged_days} / 7</td></tr>
+      <tr><td>Where vitamin D came from</td><td>sun ${I.share.sun_iu}% · food ${I.share.food_iu}% · supplement ${I.share.supplement_iu}%</td></tr>
+      <tr><td>Main food sources</td><td>${(I.top_foods||[]).map(f=>`${esc(f.name)} ×${f.times}`).join(", ") || "none logged"}</td></tr>
+      <tr><td>Bright light a day (badge)</td><td>${I.sun_min_avg ?? "–"} min, ${I.morning_min_avg ?? "–"} min before noon</td></tr>
+      <tr><td>Days with 15+ minutes outside</td><td>${I.days_outside_15} / 7 (badge worn ${I.days_worn} days)</td></tr>
+      <tr><td>First bright light, average</td><td>${I.first_light_avg || "–"}</td></tr>
+      <tr><td>Highest UV index · weekly UV dose</td><td>${I.max_uvi} · ${I.uv_dose_week} J/m²</td></tr></table>
+    <h2>Day by day</h2><table><tr><th>Day</th><th>Sun IU</th><th>Food IU</th><th>Supplement IU</th><th>Total IU</th><th>Bright light min</th></tr>${rows}</table>
+    <h2>Profile</h2><table>${PQ.map(([k,q])=>`<tr><td>${q}</td><td>${esc(String(profileLabel(k,p[k])))}</td></tr>`).join("")}</table>
+    <h2>Risk factors</h2><table>${f.map(x=>`<tr><td>${x.points>0?"+"+x.points:x.points}</td><td>${esc(x.text)}</td></tr>`).join("") || "<tr><td>None this week</td></tr>"}</table>
+    <h2>Questions to ask</h2><ul>${[...$("hQs").querySelectorAll("li")].map(li=>`<li>${esc(li.textContent)}</li>`).join("")}</ul>
+    <h2>How these numbers are made</h2><p style="font-size:13.5px">Sun: UV dose measured by a wearable sensor, converted with the skin colour, exposed skin, age and sunscreen in the profile; zero when the noon sun is below 45°. Food and supplements: logged by the user, NIH Office of Dietary Supplements values. Need: 600 IU a day for ages 1 to 70, 800 IU over 70.</p>
+    <div class="note">An estimate for conversation with a clinician, not a diagnosis or a measurement. Only a 25(OH)D blood test shows the actual vitamin D level.</div>
+    </body></html>`;
+  let ov = $("docSheet");
+  if(!ov){ ov = document.createElement("div"); ov.id = "docSheet"; document.body.appendChild(ov);
+    ov.style.cssText = "position:fixed;inset:0;z-index:50;background:#1c1a3399;display:grid;place-items:center;padding:20px"; }
+  ov.innerHTML = `<div style="background:#fff;border-radius:18px;width:min(820px,100%);height:min(92vh,1100px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px #0004">
+    <div style="display:flex;gap:8px;justify-content:flex-end;padding:10px 12px;border-bottom:1px solid #ece5d6">
+      <button id="docPrint"><svg class="i"><use href="#i-play"/></svg>Print or save as PDF</button><button class="quiet" id="docClose">Close</button></div>
+    <iframe id="docFrame" style="flex:1;border:0;width:100%"></iframe></div>`;
+  $("docFrame").srcdoc = html;
+  $("docPrint").onclick = ()=>$("docFrame").contentWindow.print();
+  $("docClose").onclick = ()=>ov.remove();
+  ov.onclick = e => { if(e.target === ov) ov.remove(); };
+}
+
+function renderHealth(force){
+  if(!H){ pollHealth(); return; }
+  const sig = JSON.stringify(H);
+  if(sig === hSig && !force) return;       // the 3-second poll: nothing new, leave the page (and its motion) alone
+  hSig = sig;
+  const set = H.profile.set;
+  $("hSteps").innerHTML = STEP_NAMES.map((n,i)=>`<a href="#health" data-s="${i+1}" class="${i===0 ? (set?"done":"") : (set?"":"off")}"><i>${i===0&&set?"✓":i+1}</i>${n}</a>`).join("");
+  $("hSteps").querySelectorAll("a").forEach(a=>a.onclick=e=>{ e.preventDefault(); $("hs"+a.dataset.s).scrollIntoView({behavior:"smooth"}); });
+  for(let i=2;i<=6;i++){ const el = $("hs"+i); el.classList.toggle("locked", !set);
+    let m = el.querySelector(".lockmsg"); if(!set && !m){ m = document.createElement("div"); m.className = "lockmsg"; m.textContent = "Save your profile in step 1 to see this."; el.querySelector(".hhead div").appendChild(m); }
+    if(set && m) m.remove(); }
+  renderProfile(); renderEquity(); renderToday(); renderRisk(); renderSeason(); renderDoctor();
+  document.querySelectorAll(".hstep").forEach(runCounts);
+  watchSteps();
   $("hNote").textContent = H.note + " Food values: NIH Office of Dietary Supplements. Daily need: 600 IU (ages 1–70), 800 IU over 70.";
 }
 
